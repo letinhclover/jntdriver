@@ -54,7 +54,7 @@ Tuyệt đối **không dùng trực tiếp trong cửa sổ chat Zalo**, vì Za
 
 ### 🧩 Tab Tiện Ích:
 * **Nhắc lịch xe:** Cài đặt ngày hết hạn **Đăng kiểm**, **Bảo hiểm TNDS** và **ODO bảo dưỡng tiếp theo** (Cảnh báo màu: 🟢 An toàn / 🟡 Sắp đến hạn / 🔴 Quá hạn khẩn cấp).
-* **Quạt xe tải BLDC:** Thông tin quạt 12V-24V không chổi than tiết kiệm điện dành cho anh em cabin.
+* **Quạt xe tải BLDC:** Thông tin quạt 12V-24V không chổi than tiết kiệm điện dành cho anh em cabin. Anh em cần quạt thì liên hệ [0708.312.789](https://zalo.me/0708312789) để ủng hộ , cảm ơn anh em
 
 ---
 
