@@ -1,23 +1,37 @@
 {
+  "id": "/jntdriver/",
   "name": "Full Link - Công việc báo cáo",
   "short_name": "Full Link",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#111214",
   "theme_color": "#CC0000",
-  "description": "Full Link: Full Link: Công việc, Map, Tính lương, Dầu, Lịch xe. Tất cả trong một.",
+  "description": "Full Link: Công việc, Map, Tính lương, Dầu, Lịch xe. Tất cả trong một.",
   "icons": [
     {
       "src": "android-chrome-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "favicon-32x32.png",
