@@ -1,32 +1,33 @@
-// PHIÊN BẢN: FORCE UPDATE (TẮT OFFLINE)
-// Mục đích: Xóa cache cũ và ép trình duyệt tải code mới từ mạng.
+javascript
+// PHIÊN BẢN: NETWORK-FIRST (LUÔN TẢI MỚI, KHÔNG KẸT CACHE)
+const CACHE_NAME = 'jnt-offline-v1';
+const OFFLINE_URL = 'offline.html';
 
-const CACHE_NAME = 'clear-cache-v1';
-
-// 1. Khi cài đặt: Ép buộc chạy ngay lập tức (không chờ tab cũ đóng)
+// 1. Khi cài đặt: Lưu sẵn trang offline dự phòng và kích hoạt ngay
 self.addEventListener('install', (e) => {
-    console.log('SW: Đang cài đặt phiên bản xóa Cache...');
+    e.waitUntil(
+        caches.open(CACHE_NAME).then((cache) => cache.add(new Request(OFFLINE_URL, { cache: 'reload' })))
+    );
     self.skipWaiting();
 });
 
-// 2. Khi kích hoạt: Xóa sạch toàn bộ bộ nhớ đệm (Cache Storage) cũ
+// 2. Khi kích hoạt: Dọn dẹp cache cũ và chiếm quyền điều khiển
 self.addEventListener('activate', (e) => {
-    console.log('SW: Đang kích hoạt và dọn dẹp...');
     e.waitUntil(
         caches.keys().then((keyList) => {
             return Promise.all(keyList.map((key) => {
-                console.log('SW: Đang xóa cache cũ ->', key);
-                return caches.delete(key);
+                if (key !== CACHE_NAME) return caches.delete(key);
             }));
         })
     );
-    // Chiếm quyền điều khiển các tab đang mở ngay lập tức
     return self.clients.claim();
 });
 
-// 3. Khi tải trang (Fetch): Không lưu Cache nữa, luôn tải từ mạng
+// 3. Khi tải trang: Luôn luôn tải code mới từ mạng, chỉ khi mất mạng mới hiện trang offline
 self.addEventListener('fetch', (e) => {
-    // Để trống hoặc chỉ return nghĩa là trình duyệt sẽ tự tải từ mạng như web thường.
-    // Nếu mất mạng, web sẽ báo lỗi kết nối (đúng theo yêu cầu tắt Offline).
-    return;
+    if (e.request.mode === 'navigate') {
+        e.respondWith(
+            fetch(e.request).catch(() => caches.match(OFFLINE_URL))
+        );
+    }
 });
